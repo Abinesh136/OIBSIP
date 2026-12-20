@@ -3,6 +3,19 @@ import { Link, useParams } from 'react-router-dom';
 import { CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
 import api from '../services/api';
 
+// Deduplicate one-time token verification across React 18 StrictMode double-mounts
+const verifyRequestCache = new Map();
+
+function verifyEmailToken(token) {
+  if (!verifyRequestCache.has(token)) {
+    verifyRequestCache.set(
+      token,
+      api.get(`/auth/verify-email/${token}`).then((res) => res.data)
+    );
+  }
+  return verifyRequestCache.get(token);
+}
+
 export default function VerifyEmailPage() {
   const { token } = useParams();
   const [status, setStatus] = useState('verifying');
@@ -10,12 +23,11 @@ export default function VerifyEmailPage() {
 
   useEffect(() => {
     let cancelled = false;
-    api
-      .get(`/auth/verify-email/${token}`)
-      .then((res) => {
+    verifyEmailToken(token)
+      .then((data) => {
         if (!cancelled) {
           setStatus('success');
-          setMessage(res.data.message);
+          setMessage(data.message);
         }
       })
       .catch((err) => {
