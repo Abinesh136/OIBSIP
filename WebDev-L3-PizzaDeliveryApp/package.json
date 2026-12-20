@@ -1,0 +1,18 @@
+{
+  "name": "webdev-l3-pizza-delivery-app",
+  "version": "1.0.0",
+  "description": "Oasis Infobyte (OIBSIP) Web Development & Designing - Level 3 Task 1: Full-Stack Pizza Delivery & Inventory Management Application",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install --prefix server && npm install --prefix client",
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm run dev --prefix client",
+    "start": "npm start --prefix server",
+    "start:server": "npm start --prefix server",
+    "build:client": "npm run build --prefix client",
+    "dev": "npx concurrently -n API,WEB -c yellow,cyan \"npm run dev --prefix server\" \"npm run dev --prefix client\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
